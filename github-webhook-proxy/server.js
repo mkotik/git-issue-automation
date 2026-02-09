@@ -110,6 +110,13 @@ app.post("/github/webhook", async (req, res) => {
 });
 
 // ----------------------------
+// Health check for Railway
+// ----------------------------
+app.get("/", (req, res) => {
+  res.status(200).json({ status: "ok", service: "github-webhook-proxy" });
+});
+
+// ----------------------------
 app.listen(PORT, () => {
   console.log(`Webhook server listening on ${PORT}`);
 });
