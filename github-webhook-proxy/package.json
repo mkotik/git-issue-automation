@@ -1,0 +1,17 @@
+{
+  "name": "github-webhook-proxy",
+  "version": "1.0.0",
+  "description": "Forwards filtered GitHub webhook events to a Kilo webhook endpoint",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["github", "webhook", "proxy"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2",
+    "node-fetch": "^3.3.2"
+  }
+}
