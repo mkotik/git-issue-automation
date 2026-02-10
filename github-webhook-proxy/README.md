@@ -62,6 +62,45 @@ npm run dev
 3. If the event is an issue opened or a comment created **by your user**, the payload is wrapped and forwarded to `KILO_WEBHOOK_URL`.
 4. All other events return `200 OK` without forwarding.
 
+## Deployment to Render
+
+This project includes a [`render.yaml`](render.yaml) configuration file for easy deployment to [Render](https://render.com).
+
+### Deploy Steps
+
+1. **Push your code to GitHub** (or GitLab/Bitbucket)
+   
+2. **Create a new Web Service on Render**:
+   - Go to [Render Dashboard](https://dashboard.render.com/)
+   - Click **New +** → **Web Service**
+   - Connect your repository
+   - Render will automatically detect the `render.yaml` file
+
+3. **Configure Environment Variables**:
+   - In the Render dashboard, go to your service's **Environment** tab
+   - Add the following environment variables:
+     - `GITHUB_WEBHOOK_SECRET`: Your GitHub webhook secret
+     - `GITHUB_USERNAME`: Your GitHub username
+     - `KILO_WEBHOOK_URL`: Your Kilo webhook endpoint URL
+   - The `PORT` variable is automatically set to `10000` by Render
+
+4. **Deploy**:
+   - Render will automatically build and deploy your service
+   - Once deployed, you'll get a URL like `https://github-webhook-proxy-xxxx.onrender.com`
+
+5. **Update GitHub Webhook**:
+   - Use your Render URL + `/github/webhook` as the webhook payload URL
+   - Example: `https://github-webhook-proxy-xxxx.onrender.com/github/webhook`
+
+### Alternative: Deploy via Render Blueprint
+
+You can also deploy directly using the Render Blueprint:
+
+```bash
+# From the Render dashboard, use "New Blueprint Instance"
+# and point it to your repository containing render.yaml
+```
+
 ## License
 
 MIT
